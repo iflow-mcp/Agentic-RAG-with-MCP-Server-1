@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_Agentic-RAG-with-MCP-Server-1"
+version = "0.1.0"
+description = "Agentic RAG with MCP Server - Powerful tools for entity extraction, query refinement, and relevance checking"
+authors = [{name = "iflow-mcp", email = "support@iflow.ai"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "mcp[cli]==1.6.0",
+    "openai==1.75.0",
+    "python-dotenv",
+    "httpx",
+]
+
+[project.scripts]
+agentic-rag-server = "server:main"
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/Agentic-RAG-with-MCP-Server-1"
+Repository = "https://github.com/iflow-mcp/Agentic-RAG-with-MCP-Server-1"
+Issues = "https://github.com/iflow-mcp/Agentic-RAG-with-MCP-Server-1/issues"

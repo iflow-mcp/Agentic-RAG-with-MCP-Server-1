@@ -144,6 +144,22 @@ def check_relevance(question: str, text_chunk: str) -> float:
     except Exception as e:
         return json.dumps({"error": str(e)})
 
+def main():
+    """Main entry point for the MCP server."""
+    import sys
+    
+    # Default to stdio transport for MCP compatibility
+    transport = "stdio"
+    
+    # Check for command line arguments
+    if len(sys.argv) > 1:
+        if "--transport" in sys.argv:
+            transport_index = sys.argv.index("--transport")
+            if transport_index + 1 < len(sys.argv):
+                transport = sys.argv[transport_index + 1]
+    
+    mcp.run(transport=transport)
+
 # Run the server
 if __name__ == "__main__":
-    mcp.run(transport="sse")
+    main()
